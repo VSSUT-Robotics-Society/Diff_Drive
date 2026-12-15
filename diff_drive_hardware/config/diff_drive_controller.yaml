@@ -1,0 +1,50 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+    # Controllers
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+
+# Differential Drive Controller
+diff_drive_controller:
+  ros__parameters:
+
+    # Wheel joints
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    # Robot dimensions (metres)
+    wheel_separation: 0.461
+    wheel_radius: 0.05
+
+    # Feedback configuration
+    position_feedback: false
+    open_loop: false
+
+    # Odometry frames
+    odom_frame_id: odom
+    base_frame_id: base_link
+
+    # Publish odometry transform
+    enable_odom_tf: true
+
+    # Publishing frequency
+    publish_rate: 50.0
+
+    # Velocity command configuration
+    cmd_vel_timeout: 0.5
+    use_stamped_vel: false
+
+    # Velocity limits
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 0.1
+    linear.x.min_velocity: -0.1
+
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 0.2
+    angular.z.min_velocity: -0.2
